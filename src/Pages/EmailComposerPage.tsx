@@ -10,18 +10,30 @@ function EmailComposerPage(){
     const [error,setError]=useState<string|null>(null);
 
     function handleSend(){
-        if(!to || !subject || !message){
-            setError("Please fill all fields")
-            setIsSent(false);
-            
-            return;
-        }
-        setError(null);
-        setIsSent(true);
-        setTo("");
-        setSubject("");
-        setMessage("");
-       
+       fetch("http://localhost:3001/emails", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    to,
+    subject,
+    message,
+    priority,
+  }),
+})
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data);
+
+    setError(null);
+    setIsSent(true);
+
+    setTo("");
+    setSubject("");
+    setMessage("");
+    setPriority("Medium");
+  });
     }
 
     return(
