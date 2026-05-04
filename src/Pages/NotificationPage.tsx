@@ -8,17 +8,16 @@ function NotificationPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-  fetch("https://jsonplaceholder.typicode.com/todos?_limit=3")
+  fetch("http://localhost:3001/notifications")
     .then((response) => response.json())
     .then((data) => {
-      const messages = data.map(
-        (item: { title: string }) => item.title
-      );
-
-      setNotification(messages);
+      setNotification(data);
       setIsLoading(false);
-    });
-}, []);
+      
+  });
+      
+    },[]);
+
 
   return (
     <>
