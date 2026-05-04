@@ -14,36 +14,13 @@ const [dashboardCards,setDashboardCards] =useState<DashboardMetric[]>([])
 const [isLoading,setIsLoading]=useState(true) 
 
 useEffect(()=>{
-  setTimeout(()=>{
 
-setDashboardCards([
-  {
-    title: "Open Cases",
-    count: 1245,
-    trend: "+12%",
-    priority: "high",
-  },
-  {
-    title: "Pending Emails",
-    count: 45,
-    trend: "-3%",
-    priority: "low",
-  },
-  {
-    title: "Active Plans",
-    count: 300,
-    trend: "+8%",
-    priority: "medium",
-  },
-  {
-    title: "Alerts",
-    count: 12,
-    trend: "+20%",
-    priority: "high",
-  },
-]);
-setIsLoading(false);
-},2000) 
+  fetch("http://localhost:3001/dashboard")
+  .then((response)=>response.json())
+  .then((data)=>{
+     setDashboardCards(data);
+   setIsLoading(false);
+  })
  
 },[])
 
