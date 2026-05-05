@@ -47,6 +47,61 @@ app.get("/dashboard", (req, res) => {
   ]);
 });
 
+app.get("/cases", (req, res) => {
+  const cases = [
+    {
+      id: "C101",
+      type: "Delay",
+      priority: "High",
+      status: "Open",
+    },
+    {
+      id: "C102",
+      type: "Missing",
+      priority: "Medium",
+      status: "Closed",
+    },
+    {
+      id: "C103",
+      type: "Refund",
+      priority: "High",
+      status: "Open",
+    },
+    {
+      id: "C104",
+      type: "Damage",
+      priority: "Low",
+      status: "In Review",
+    },
+  ];
+const status = req.query.status;
+const priority = req.query.priority;
+
+let filteredCases = cases;
+
+if (status) {
+  filteredCases = filteredCases.filter(
+    (item) => item.status === status
+  );
+}
+
+if (priority) {
+  filteredCases = filteredCases.filter(
+    (item) => item.priority === priority
+  );
+}
+
+const page = Number(req.query.page) || 1;
+const limit = Number(req.query.limit) || 10;
+
+const start = (page - 1) * limit;
+const end = start + limit;
+
+filteredCases = filteredCases.slice(start, end);
+
+res.json(filteredCases);
+});
+
 app.listen(3001, () => {
   console.log("Server running on port 3001");
 });
