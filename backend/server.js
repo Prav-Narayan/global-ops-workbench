@@ -115,6 +115,18 @@ app.get("/cases/:id",(req,res)=>{
 
 })
 
+app.put("/cases/:id",(req,res)=>{
+  const id=req.params.id;
+  const newStatus=req.body.status;
+
+  const caseItem=cases.find((item)=>item.id===id);
+
+  caseItem.status=newStatus;
+
+  res.json(caseItem);
+
+})
+
 app.listen(3001, () => {
   console.log("Server running on port 3001");
 });
