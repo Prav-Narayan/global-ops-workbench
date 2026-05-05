@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
- const cases = [
+ let cases = [
     {
       id: "C101",
       type: "Delay",
@@ -126,6 +126,18 @@ app.put("/cases/:id",(req,res)=>{
   res.json(caseItem);
 
 })
+
+app.delete("/cases/:id", (req, res) => {
+  const id = req.params.id;
+
+  cases = cases.filter(
+    (item) => item.id !== id
+  );
+
+  res.json({
+    message: "Case deleted successfully",
+  });
+});
 
 app.listen(3001, () => {
   console.log("Server running on port 3001");
