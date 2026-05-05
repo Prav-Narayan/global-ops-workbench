@@ -6,6 +6,33 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+ const cases = [
+    {
+      id: "C101",
+      type: "Delay",
+      priority: "High",
+      status: "Open",
+    },
+    {
+      id: "C102",
+      type: "Missing",
+      priority: "Medium",
+      status: "Closed",
+    },
+    {
+      id: "C103",
+      type: "Refund",
+      priority: "High",
+      status: "Open",
+    },
+    {
+      id: "C104",
+      type: "Damage",
+      priority: "Low",
+      status: "In Review",
+    },
+  ];
+
 app.get("/notifications", (req, res) => {
   res.json(["Shipment delayed", "Plan updated", "Case assigned"]);
 });
@@ -48,34 +75,10 @@ app.get("/dashboard", (req, res) => {
 });
 
 app.get("/cases", (req, res) => {
-  const cases = [
-    {
-      id: "C101",
-      type: "Delay",
-      priority: "High",
-      status: "Open",
-    },
-    {
-      id: "C102",
-      type: "Missing",
-      priority: "Medium",
-      status: "Closed",
-    },
-    {
-      id: "C103",
-      type: "Refund",
-      priority: "High",
-      status: "Open",
-    },
-    {
-      id: "C104",
-      type: "Damage",
-      priority: "Low",
-      status: "In Review",
-    },
-  ];
+ 
 const status = req.query.status;
 const priority = req.query.priority;
+
 
 let filteredCases = cases;
 
@@ -101,6 +104,16 @@ filteredCases = filteredCases.slice(start, end);
 
 res.json(filteredCases);
 });
+
+app.get("/cases/:id",(req,res)=>{
+
+  const id=req.params.id;
+
+  const caseItem=cases.find((item)=>item.id===id);
+
+  res.json(caseItem);
+
+})
 
 app.listen(3001, () => {
   console.log("Server running on port 3001");
